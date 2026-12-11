@@ -1,6 +1,6 @@
 const storageKey = 'bundle-audit-desk:route-visits';
 
-function loadRecords() {
+export function loadRecords() {
   try {
     const value = JSON.parse(localStorage.getItem(storageKey) ?? '[]');
     return Array.isArray(value) ? value : [];
@@ -8,6 +8,8 @@ function loadRecords() {
     return [];
   }
 }
+
+export const measurementsStorageKey = storageKey;
 
 function buildElement(tag, text) {
   const element = document.createElement(tag);
@@ -96,6 +98,7 @@ export function createMeasurementPanel() {
     const record = {
       id: crypto.randomUUID(),
       previousId: previous?.id ?? null,
+      createdAt: new Date().toISOString(),
       viewport,
       views,
       resources: readResources(startedAt),
@@ -108,6 +111,7 @@ export function createMeasurementPanel() {
       status.textContent = '测量未能保存，请释放本地存储空间后再试';
       return;
     }
+    window.dispatchEvent(new CustomEvent('desk-measurements-changed', { detail: { id: record.id } }));
     capture = null;
     start.disabled = false;
     stop.disabled = true;

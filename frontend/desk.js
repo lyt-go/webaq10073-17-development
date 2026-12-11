@@ -1,6 +1,8 @@
 import { createMeasurementPanel } from './desk-measurements.js';
+import { mountBatchWorkbench } from './desk-batch/batch.js';
 
 const capture = createMeasurementPanel();
+mountBatchWorkbench();
 const profile = document.querySelector('#profile');
 const status = document.querySelector('#profile-status');
 

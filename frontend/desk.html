@@ -4,6 +4,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>现场路线图册</title>
+    <link rel="icon" href="data:,">
     <link rel="stylesheet" href="./desk.css">
   </head>
   <body>
@@ -26,6 +27,21 @@
         <h2 id="review-title">访问复核</h2>
         <div id="measurements"></div>
         <div id="review-result" role="status"></div>
+
+        <div class="batch-entry" aria-labelledby="batch-entry-title">
+          <h3 id="batch-entry-title">批量复跑</h3>
+          <p class="batch-intro">两条已保存测量可以一次勾选组成批量复跑组；执行中共享同一张详图传输，撤项、领取与交接各自留痕，每条复跑都有可独立确认的回执。</p>
+          <button id="batch-open" type="button" data-testid="batch-open">批量复跑</button>
+          <p id="batch-entry-status" class="batch-entry-status" role="status"></p>
+        </div>
+
+        <div id="batch-panel" class="batch-panel" data-testid="batch-panel" hidden></div>
+
+        <div class="batch-receipts-wrap" aria-labelledby="batch-receipts-title">
+          <h3 id="batch-receipts-title">批量复跑回执</h3>
+          <p class="batch-intro">回执保存在本机浏览器，刷新页面后仍可逐条查到复跑时采用的传输、实际发出请求的值班人，以及保存时的原测量。</p>
+          <div id="batch-receipts" data-testid="batch-receipts"></div>
+        </div>
       </section>
     </main>
     <script type="module" src="./desk.js"></script>
